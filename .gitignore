@@ -10,6 +10,7 @@ data/
 
 # Personal timetable exports (auto-detected locally, never committed)
 *.ics
+!tests/fixtures/*.ics
 
 # Playwright browser profile (contains your logged-in session)
 .lms-profile/

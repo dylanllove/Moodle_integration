@@ -1,4 +1,4 @@
-import ical from "node-ical";
+import ical, { type CalendarComponent } from "node-ical";
 import { createHash } from "node:crypto";
 import { getDb, getSetting, upsert } from "@uni/db";
 
@@ -22,7 +22,7 @@ export async function syncIcal(icalUrl?: string): Promise<IcalResult> {
   let count = 0;
 
   for (const key of Object.keys(data)) {
-    const c = data[key] as ical.CalendarComponent;
+    const c = data[key] as CalendarComponent;
     if (c.type !== "VEVENT" || !c.start) continue;
 
     const uid = (c.uid as string) || key;
