@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@uni/db": "*",
-    "node-ical": "^0.20.1",
+    "node-ical": "^0.27.7",
     "playwright": "^1.49.1"
   }
 }

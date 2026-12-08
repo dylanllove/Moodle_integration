@@ -1,4 +1,4 @@
-import ical from "node-ical";
+import ical, { type CalendarComponent, type CalendarResponse } from "node-ical";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
@@ -14,7 +14,7 @@ export interface TimetableResult {
 }
 
 /** Load the iCal feed from a URL or a local file (auto-detected if unset). */
-async function loadFeed(): Promise<{ data: Record<string, ical.CalendarComponent>; source: string } | null> {
+async function loadFeed(): Promise<{ data: CalendarResponse; source: string } | null> {
   const configured = getSetting("timetable_url");
 
   if (configured && /^https?:\/\//i.test(configured)) {
@@ -48,7 +48,7 @@ export async function syncTimetable(): Promise<TimetableResult> {
 
   let classes = 0;
   for (const key of Object.keys(feed.data)) {
-    const c = feed.data[key] as ical.CalendarComponent & {
+    const c = feed.data[key] as CalendarComponent & {
       rrule?: { between: (a: Date, b: Date, inc?: boolean) => Date[] };
       exdate?: Record<string, unknown>;
       location?: string;
