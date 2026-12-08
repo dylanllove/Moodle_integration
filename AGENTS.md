@@ -12,7 +12,7 @@ Local study manager (Moodle, Echo360, timetable, notes, flashcards). Node 24+, n
 There is no lint script. Build warnings are fine; errors are not.
 
 ## How work happens
-- Every task starts from a PRD in `docs/prd/NNN-short-name.md`. Read it fully first.
+- Every task starts from a PRD in `docs/prd/NNN-short-name.json`. Read it fully first.
 - Work only on a branch named `agent/<short-name>`, never on `main`.
 - Stay inside the PRD's scope. If something outside it is broken, note it in the PR, don't fix it.
 - Add or update tests for any behaviour you change.
